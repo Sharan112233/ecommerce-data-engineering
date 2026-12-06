@@ -1,0 +1,67 @@
+version: 2
+models:
+  - name: dim_customers
+    description: Customer dimension
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_products
+    description: Product dimension with category details
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+      - name: category_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_categories')
+                field: category_id
+  - name: dim_date
+    description: Calendar date dimension
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+  - name: fact_orders
+    description: Order fact table
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+  - name: fact_payments
+    description: Payment fact table
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('fact_orders')
+                field: order_id
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key

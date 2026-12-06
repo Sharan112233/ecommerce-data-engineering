@@ -1,0 +1,33 @@
+
+# Python environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and testing
+logs/
+.pytest_cache/
+
+# dbt generated files
+target/
+dbt_packages/
+dbt_logs/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Database backups
+backups/
+*.sql
+*.dump

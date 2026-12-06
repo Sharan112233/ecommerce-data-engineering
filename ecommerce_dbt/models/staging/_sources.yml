@@ -1,0 +1,11 @@
+version: 2
+sources:
+  - name: ecommerce_bronze
+    database: ecommerce_dw
+    schema: bronze
+    tables:
+      - name: customers
+      - name: orders
+      - name: products
+      - name: categories
+      - name: payments
