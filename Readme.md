@@ -245,7 +245,7 @@ Install the following:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ecommerce-data-engineering.git
+git clone https://github.com/Sharan112233/ecommerce-data-engineering.git
 
 cd ecommerce-data-engineering
 ```
