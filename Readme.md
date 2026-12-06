@@ -22,6 +22,7 @@ The pipeline uses Python for data ingestion and orchestration, PostgreSQL for da
 - Logging and error handling.
 
 ## Architecture
+![E-Commerce Data Engineering Architecture](docs/architecture/ecommerce-data-engineering-architecture.png)
 
 ```text
               SOURCE DATA
